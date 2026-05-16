@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinilos Y Literarios - Edición Galería</title>
+    <style>
+        /* RESET Y ESTÉTICA OCHENTERA CALMADA */
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            /* Cuadrícula muy sutil */
+            background-image: 
+                linear-gradient(to right, #252525 1px, transparent 1px),
+                linear-gradient(to bottom, #252525 1px, transparent 1px);
+            background-size: 60px 60px;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #2b2b2b 0%, transparent 100%);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #fff;
+            letter-spacing: 5px;
+            margin: 0;
+            text-shadow: 2px 2px 15px rgba(255,255,255,0.1);
+        }
+
+        h2.main-title {
+            text-align: center;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 20px;
+        }
+
+        /* --- SECCIONES PERSONALIZADAS --- */
+        section {
+            padding: 60px 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            color: #fff;
+            font-weight: 300;
+        }
+
+        /* Michael Jackson: Morado Profundo */
+        .section-mj {
+            background: linear-gradient(180deg, rgba(26,26,26,0) 0%, rgba(45,27,77,0.4) 50%, rgba(26,26,26,0) 100%);
+            border-top: 2px solid #7d5fff;
+        }
+
+        /* Beatles: Azul Petrolero */
+        .section-beatles {
+            background: linear-gradient(180deg, rgba(26,26,26,0) 0%, rgba(27,58,75,0.4) 50%, rgba(26,26,26,0) 100%);
+            border-top: 2px solid #34ace0;
+        }
+
+        /* Queen: Granate/Estadio */
+        .section-queen {
+            background: linear-gradient(180deg, rgba(26,26,26,0) 0%, rgba(75,27,27,0.4) 50%, rgba(26,26,26,0) 100%);
+            border-top: 2px solid #ff5252;
+        }
+
+        /* Elvis: Dorado / Champán */
+        .section-elvis {
+            background: linear-gradient(180deg, rgba(26,26,26,0) 0%, rgba(75,65,27,0.4) 50%, rgba(26,26,26,0) 100%);
+            border-top: 2px solid #ffda79;
+        }
+
+        /* --- SLIDER --- */
+        .slider-wrapper { width: 100%; overflow: hidden; }
+
+        .slider-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px 40px;
+            scroll-behavior: smooth;
+        }
+
+        .card {
+            flex: 0 0 350px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: 0.5s;
+        }
+
+        .card:hover img { opacity: 1; }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 0 0 20px 0;
+            font-size: 1rem;
+            color: #eee;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .card-link:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Barra de scroll */
+        .slider-container::-webkit-scrollbar { height: 5px; }
+        .slider-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+        footer {
+            text-align: center;
+            padding: 100px 20px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Vinilos Y Literarios</h1>
+        <h2 class="main-title">La Gran Música</h2>
+    </header>
+
+    <main>
+        <section class="section-mj">
+            <h1 class="subtitle">Era Jackson: El Rey del Pop</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://eldiario.com/wp-content/uploads/2022/11/Thriller-michael-jackson.jpg" alt="Thriller">
+                    <div class="card-content">
+                        <h3>Thriller</h3>
+                        <a href="https://www.youtube.com/watch?v=sOnqjkJTMaA" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.redd.it/michael-smiling-appreciation-post-v0-56kf3lmpuosc1.jpg?width=800&format=pjpg&auto=webp&s=9468b6786471e6199c1f5eca85245fc0f550c73a" alt="Smile">
+                    <div class="card-content">
+                        <h3>Smile</h3>
+                        <a href="https://www.youtube.com/watch?v=tQTHBlf-Tvw" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.mubicdn.net/images/film/25649/cache-17277-1745489833/image-w1280.jpg?size=800x" alt="Bad">
+                    <div class="card-content">
+                        <h3>Bad</h3>
+                        <a href="https://www.youtube.com/watch?v=Sd4SJVsTulc" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://www.informador.mx/__export/1777480119541/sites/elinformador/img/2026/04/29/mj_version1777480118365.png_1934472140.png" alt="Beat It">
+                    <div class="card-content">
+                        <h3>Beat It</h3>
+                        <a href="https://www.youtube.com/watch?v=oRdxUFDoQe0" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://www.mjworld.net/wp-content/uploads/Man-in-the-mirror-man-in-the-mirror-27652755-1572-8861.jpg" alt="Man In The Mirror">
+                    <div class="card-content">
+                        <h3>Man In The Mirror</h3>
+                        <a href="https://www.youtube.com/watch?v=PivWY9wn5ps" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.mubicdn.net/images/film/89193/cache-43585-1745490804/image-w1280.jpg?size=800x" alt="Billie Jean">
+                    <div class="card-content">
+                        <h3>Billie Jean</h3>
+                        <a href="https://www.youtube.com/watch?v=Zi_XLOBDo_Y" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-beatles">
+            <h1 class="subtitle">The Beatles: La Revolución</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://indiehoy.com/wp-content/uploads/2025/02/beatles-iwantoholdyourhand.jpg" alt="Hand">
+                    <div class="card-content">
+                        <h3>I Want to Hold Your Hand</h3>
+                        <a href="https://www.youtube.com/watch?v=jenWdylTtzs" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.etsystatic.com/16952472/r/il/da93b4/1473345590/il_570xN.1473345590_7619.jpg" alt="A Hard Day's Night">
+                    <div class="card-content">
+                        <h3>A Hard Day's Night</h3>
+                        <a href="https://www.youtube.com/watch?v=Yjyj8qnqkYI" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://universal881.com/_next/image?url=https%3A%2F%2Feditorial.universal881.com%2Fwp-content%2Fuploads%2F2025%2F03%2FNota_20241007_yesterday.jpg&w=3840&q=75" alt="Ayer">
+                    <div class="card-content">
+                        <h3>Yesterday</h3>
+                        <a href="https://www.youtube.com/watch?v=wXTJBr9tt8Q" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://content.tomplay.com/preview/2023/04/The-Beatles-Strawberry-Fields-Forever.jpg" alt="Fresa">
+                    <div class="card-content">
+                        <h3>Strawberry Fields Forever</h3>
+                        <a href="https://www.youtube.com/watch?v=HtUH9z_Oey8" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://townsquare.media/site/295/files/2021/07/attachment-parlophone.jpg?w=780&q=75" alt="Jude">
+                    <div class="card-content">
+                        <h3>Hey Jude</h3>
+                        <a href="https://www.youtube.com/watch?v=A_MjCqQoLLA" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://townsquare.media/site/295/files/2021/03/Beatles-Do-You-Want-to-Know-a-Secret.jpg" alt="Secret">
+                    <div class="card-content">
+                        <h3>Do You Want To Know A Secret</h3>
+                        <a href="https://www.youtube.com/watch?v=uRQ7ecvU56k" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-queen">
+            <h1 class="subtitle">Queen: El Gran Concierto</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://grupovierci.brightspotcdn.com/dims4/default/32d50c3/2147483647/strip/true/crop/500x282+0+72/resize/1000x563!/quality/90/?url=https%3A%2F%2Fk2-prod-grupo-vierci.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fadjuntos%2F161%2Fimagenes%2F006%2F232%2F0006232877.jpg" alt="exito">
+                    <div class="card-content">
+                        <h3>Bohemian Rhapsody</h3>
+                        <a href="https://www.youtube.com/watch?v=fJ9rUzIMcZQ" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://musicaenmexico.com.mx/wp-content/uploads/2024/02/love_Queen-1024x529.jpg" alt="Love">
+                    <div class="card-content">
+                        <h3>Love Of My Life</h3>
+                        <a href="https://www.youtube.com/watch?v=sUJkCXE4sAA" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradiolos40/C2U2A4AAO5N5REEHCS7MN7JV2A.jpg" alt="stop">
+                    <div class="card-content">
+                        <h3>Don't Stop Me Now</h3>
+                        <a href="https://www.youtube.com/watch?v=HgzGwKwLmgM" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradiolos40/HXRDV54DAJJHZNWVZOY3TY7A4E.jpg" alt="champion">
+                    <div class="card-content">
+                        <h3>We Are the Champions</h3>
+                        <a href="https://www.youtube.com/watch?v=HtUH9z_Oey8" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://shadesofnoirsite.wordpress.com/wp-content/uploads/2017/01/tumblr_mmuwv49ohs1qdslbvo1_1280.png?w=530&h=300&crop=1" alt="blue">
+                    <div class="card-content">
+                        <h3>My Melancholy Blues</h3>
+                        <a href="https://www.youtube.com/watch?v=85gBquP4y3k" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://los40.com/resizer/v2/5B7LGVNXYJMADOEI3RDYAH7MNE.png?auth=0197e6ea6822dc753c569c6036745a84fcb01350bd9f1e45f81db18b30b317cf&quality=70&width=1200&height=544&smart=true" alt="bite">
+                    <div class="card-content">
+                        <h3>Another One Bites the Dust</h3>
+                        <a href="https://www.youtube.com/watch?v=rY0WxgSXdEE" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-elvis">
+            <h1 class="subtitle">Elvis Presley: La Voz Inquebrantable</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://f4.bcbits.com/img/a0830077079_16.jpg" alt="help">
+                    <div class="card-content">
+                        <h3>Can't Help Falling in Love</h3>
+                        <a href="https://www.youtube.com/watch?v=vGJTaP6anOU" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://cualia.es/wp-content/uploads/2021/04/suspicious-minds0.jpg" alt="minds">
+                    <div class="card-content">
+                        <h3>Suspicious Minds</h3>
+                        <a href="https://www.youtube.com/watch?v=WrMGGouem3c" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://cdn.artphotolimited.com/images/5ff5a529bd40b83c5a537440/1000x1000/elvis-presley-dans-le-rock-du-bagne.jpg" alt="rock">
+                    <div class="card-content">
+                        <h3>Jailhouse Rock</h3>
+                        <a href="https://www.youtube.com/watch?v=PpsUOOfb-vE" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.pinimg.com/736x/8d/35/e9/8d35e97a07dc192e4db0973d22712f8d.jpg" alt="dog">
+                    <div class="card-content">
+                        <h3>Hound Dog</h3>
+                        <a href="https://www.youtube.com/watch?v=-eHJ12Vhpyc" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://img.apmcdn.org/791979f7d5948977ec1ef3ca679cc8c5a5a0ea59/widescreen/52a616-20130109-elvis-heartbreak-hotel.jpg" alt="Heartbreak Hotel">
+                    <div class="card-content">
+                        <h3>Heartbreak Hotel</h3>
+                        <a href="https://www.youtube.com/watch?v=e9BLw4W5KU8" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://media.vogue.es/photos/5ec231fa62e90b6607c1718b/master/pass/GettyImages-517262328.jpg" alt="mind">
+                    <div class="card-content">
+                        <h3>Always On My Mind</h3>
+                        <a href="https://www.youtube.com/watch?v=ZotVMxuXBo0" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="section-mj">
+            <h1 class="subtitle">La Mosca Tsé-Tsé: Mosca</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://e.snmc.io/i/600/s/b589a2915ba9f1cd6492d5832094c117/11271431/la-mosca-tse-tse-para-no-verte-mas-Cover-Art.png" alt="verte">
+                    <div class="card-content">
+                        <h3>Para no verte más</h3>
+                        <a href="https://www.youtube.com/watch?v=myW8YuosTq4" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://m.media-amazon.com/images/I/41Cso6ndaIL._UXNaN_FMjpg_QL85_.jpg" alt="todos">
+                    <div class="card-content">
+                        <h3>Todos tenemos un amor</h3>
+                        <a href="https://www.youtube.com/watch?v=SR1VHK7uDYE" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/696249964_1011248151858008_4821230518629206898_n.png?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=ScbHNP7xMGYQ7kNvwGJCi7Y&_nc_oc=Adov6VbOnBk9ucnbZzGO5wZDfmmpZqM4APRBSc2ryMvyHYp7m_F1h_9hJNI5QELprHM-w9qCXPuy_XHVg92SvC23&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QFIwM9vejsqCz_moNYTzRTUz2KHYSIXn1rDaqBtOTUHNQ&oe=6A305B5D" alt="comer">
+                    <div class="card-content">
+                        <h3>Te quiero comer la boca</h3>
+                        <a href="https://www.youtube.com/watch?v=xutjozofltA" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.ytimg.com/vi/yqq7Df09StU/maxresdefault.jpg" alt="dar">
+                    <div class="card-content">
+                        <h3>Yo te quiero dar</h3>
+                        <a href="https://www.youtube.com/watch?v=rGYfQmquFbc" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://www.cmtv.com.ar/tapas-cd/0035392001707927208.webp" alt="baila">
+                    <div class="card-content">
+                        <h3>Baila para mí</h3>
+                        <a href="https://www.youtube.com/watch?v=mc46diDeS6w" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://akamai.sscdn.co/uploadfile/letras/fotos/e/d/d/0/edd0a33d967e75dab439a73a6e1d1499.jpg" alt="borracho">
+                    <div class="card-content">
+                        <h3>Muchachos esta noche me emborracho</h3>
+                        <a href="https://www.youtube.com/watch?v=KnS2gG-1n2o" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="section-beatles">
+            <h1 class="subtitle">Cuarteto de Nos: Voz Argentina</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://i.ytimg.com/vi/_xdmp07RoWQ/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGH8gEygeMA8=&rs=AOn4CLA8l2mh2VxmpcEcbM-wWm5PusJTLg" alt="calma">
+                    <div class="card-content">
+                        <h3>Calma Vladimir</h3>
+                        <a href="https://www.youtube.com/watch?v=n7hIHCvmZD8" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.ytimg.com/vi/R5cbxTPZNL0/maxresdefault.jpg" alt="enamorado">
+                    <div class="card-content">
+                        <h3>enamorado tuyo</h3>
+                        <a href="https://www.youtube.com/watch?v=R5cbxTPZNL0" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/02c32b47066175.586ee9027b32f.jpg" alt="no se">
+                    <div class="card-content">
+                        <h3>ya no se que hacer conmigo</h3>
+                        <a href="https://www.youtube.com/watch?v=y9LlnLTH87U" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://colectivosonoro.com/wp-content/uploads/2017/07/CUARTETO_NUEVA_H_PRES3_BAJAWEB.jpg" alt="invisible">
+                    <div class="card-content">
+                        <h3>invisible</h3>
+                        <a href="https://www.youtube.com/watch?v=7qdgPw0wyKY" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i1.sndcdn.com/artworks-000011692818-7aw69t-t1080x1080.jpg" alt="hijo">
+                    <div class="card-content">
+                        <h3>hijo de hernandez</h3>
+                        <a href="https://www.youtube.com/watch?v=XMW3giznx-U" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5-aNrMkguLbryNio_Y0rxLJdX_eAF9oYDCw&s" alt="posmo">
+                    <div class="card-content">
+                        <h3>frankenstein posmo</h3>
+                        <a href="https://www.youtube.com/watch?v=pZAyVA9Uhs4" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    <section class="section-queen">
+            <h1 class="subtitle">Hombres G: Mi Chica</h1>
+            <div class="slider-container">
+                <article class="card">
+                    <img src="https://i.ytimg.com/vi/sHQ9BdvZPco/maxresdefault.jpg" alt="chica">
+                    <div class="card-content">
+                        <h3>Devuélveme a mi chica</h3>
+                        <a href="https://www.youtube.com/watch?v=sHQ9BdvZPco" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/699185837_995614002827126_4719249249146102252_n.png?_nc_cat=103&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=APl7kwIVeV0Q7kNvwEyHSNd&_nc_oc=AdotowSCfQT2lw2f6XS58sLBMaBhgSJkWFJ26xyWBuOZEnzPBB4HDTUH50iwGoCoBfg5GlAfcppK7F5kptl19EbM&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QHwQajcj-xfJFpkVcjQ1LJ_0dgqKIQmVBRyyqGUG1KJOQ&oe=6A306C2B" alt="Venezia">
+                    <div class="card-content">
+                        <h3>Venezia</h3>
+                        <a href="https://www.youtube.com/watch?v=i7cEs-1qK5k" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.scdn.co/image/ab67616d0000b273244ae98971dd4c2844500cef" alt="te quiero">
+                    <div class="card-content">
+                        <h3>Te quiero</h3>
+                        <a href="https://www.youtube.com/watch?v=QJ_nIbnRsqw" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.ytimg.com/vi/JM_68q41T7o/maxresdefault.jpg" alt="marta">
+                    <div class="card-content">
+                        <h3>Marta tiene un marcapasos</h3>
+                        <a href="https://www.youtube.com/watch?v=JM_68q41T7o" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/4a/7f/a84a7fc5-92a4-bec9-51b4-833cf8e701af/5021732753236.jpg/600x600bf-60.jpg" alt="cocodrilo">
+                    <div class="card-content">
+                        <h3>El ataque de las chicas cocodrilo</h3>
+                        <a href="https://www.youtube.com/watch?v=WEP8kcdjAYU" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://i.discogs.com/YZO3OpMHCEK_JiuHo5B4MQeNcLS8o7PNJbFCa-JPCFc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3Mjc0/NjItMTQyNTQyNDk4/NC01Nzg3LmpwZWc.jpeg" alt="a ti">
+                    <div class="card-content">
+                        <h3>Si no te tengo a ti</h3>
+                        <a href="https://www.youtube.com/watch?v=wDk99yR4r8U" target="_blank" class="card-link">ESCUCHAR</a>
+                    </div>
+                </article>
+            </div>
+        </section>        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 VINILOS Y LITERARIOS &bull; Edicion Para Ti Aurora, Te Amo</p>
+    </footer>
+
+</body>
+</html>
